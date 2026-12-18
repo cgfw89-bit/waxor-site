@@ -81,6 +81,10 @@
   .game.dev { border-style: dashed; }
   .tag.devtag { background: rgba(226,178,74,.12); border-color: rgba(226,178,74,.5); color: #f0d79c; }
 
+  .contact { text-align: center; }
+  .contact p { color: #d3d1cc; margin: 0 auto 24px; max-width: 520px; }
+  .btn.mail { text-transform: none; letter-spacing: .06em; font-size: 16px; }
+
   /* about */
   .about { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center; }
   .about p { color: #d3d1cc; margin: 0 0 14px; }
@@ -101,7 +105,7 @@
     .feats { grid-template-columns: 1fr; }
     .about { grid-template-columns: 1fr; }
   }
-  @media (max-width: 420px) { nav ul li:last-child { display: none; } }
+  @media (max-width: 420px) { nav ul li:nth-child(2) { display: none; } }
 </style>
 </head>
 <body>
@@ -111,7 +115,7 @@
   <ul>
     <li><a href="#games">Games</a></li>
     <li><a href="#studio">Studio</a></li>
-    <li><a href="#legal">Privacy</a></li>
+    <li><a href="#contact">Contact</a></li>
   </ul>
 </nav>
 
@@ -213,8 +217,18 @@
   </div>
 </section>
 
+<hr class="rule">
+
+<section id="contact" class="contact">
+  <div class="label">Get in touch</div>
+  <h2>Contact</h2>
+  <p>Questions, bug reports, press or business enquiries: we'd love to hear from you.</p>
+  <a class="btn mail" href="mailto:help@waxorstudio.com">help@waxorstudio.com</a>
+</section>
+
 <footer id="legal">
   <div class="links">
+    <a href="mailto:help@waxorstudio.com">help@waxorstudio.com</a>
     <a href="dog-green/">Dog Green</a>
     <a href="last-bastion/">Last Bastion</a>
     <a href="pitch-and-pillage/">Pitch &amp; Pillage</a>
