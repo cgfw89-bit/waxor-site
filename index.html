@@ -67,6 +67,16 @@
   .tag { padding: 4px 12px; border-radius: 20px; background: rgba(255,30,30,.12); border: 1px solid rgba(255,30,30,.4);
     color: #ffb3b3; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
 
+  .game { position: relative; cursor: pointer; }
+  .game h3 a { color: inherit; }
+  .game h3 a:hover { text-decoration: none; }
+  .stretch::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+  .game .over { position: relative; z-index: 2; }
+  .more { color: var(--text); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; border-bottom: 1px solid var(--red); }
+  .game:hover .more { color: var(--red); }
+  .game:hover > img { transform: scale(1.03); }
+  .game > img { transition: transform .25s; }
+
   /* about */
   .about { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center; }
   .about p { color: #d3d1cc; margin: 0 0 14px; }
@@ -116,7 +126,7 @@
   <article class="game" id="dog-green">
     <img src="img/doggreen-icon.jpg" alt="Dog Green icon">
     <div>
-      <h3>DOG GREEN</h3>
+      <h3><a class="stretch" href="dog-green/">DOG GREEN</a></h3>
       <div class="genre">Second World War shooter · Android</div>
       <p>6 June 1944. The ramp drops at Omaha Beach and you're in the water with the 116th Infantry. Fight up the sand to the bluffs, then on through the hedgerows of Normandy in a gritty, realistic campaign where death is real and your squad depends on you.</p>
       <ul class="feats">
@@ -128,8 +138,9 @@
         <li>Twin-stick controls built for phones</li>
       </ul>
       <div class="meta">
-        <span class="tag">Coming to Google Play</span>
-        <a href="dog-green/privacy.html">Privacy policy</a>
+        <span class="tag">Google Play · Q1 2027</span>
+        <span class="more">View game &rarr;</span>
+        <a class="over" href="dog-green/privacy.html">Privacy policy</a>
       </div>
     </div>
   </article>
@@ -137,7 +148,7 @@
   <article class="game" id="last-bastion">
     <img src="img/lastbastion-icon.png" alt="Last Bastion icon">
     <div>
-      <h3>LAST BASTION</h3>
+      <h3><a class="stretch" href="last-bastion/">LAST BASTION</a></h3>
       <div class="genre">Dark fantasy tower defence · Android</div>
       <p>The horde never stops coming. Cut them down, gather the gold they drop, and raise walls, towers, archers and troops around the last keep standing. When it falls, everything you carried is lost. Only the soul shards you've earned come with you into the next fight.</p>
       <ul class="feats">
@@ -149,8 +160,9 @@
         <li>Two optional one-off purchases</li>
       </ul>
       <div class="meta">
-        <span class="tag">Coming to Google Play</span>
-        <a href="last-bastion/privacy.html">Privacy policy</a>
+        <span class="tag">Google Play · Q1 2027</span>
+        <span class="more">View game &rarr;</span>
+        <a class="over" href="last-bastion/privacy.html">Privacy policy</a>
       </div>
     </div>
   </article>
@@ -170,13 +182,15 @@
       <div class="stat"><b>2</b><span>Games</span></div>
       <div class="stat"><b>IE</b><span>Made in Ireland</span></div>
       <div class="stat"><b>0</b><span>Data collected</span></div>
-      <div class="stat"><b>0</b><span>Adverts</span></div>
+      <div class="stat"><b>Q1 '27</b><span>First releases</span></div>
     </div>
   </div>
 </section>
 
 <footer id="legal">
   <div class="links">
+    <a href="dog-green/">Dog Green</a>
+    <a href="last-bastion/">Last Bastion</a>
     <a href="dog-green/privacy.html">Dog Green privacy policy</a>
     <a href="last-bastion/privacy.html">Last Bastion privacy policy</a>
   </div>
