@@ -3,42 +3,185 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WAXOR Studio</title>
+<title>WAXOR Studio — Mobile Game Development</title>
+<meta name="description" content="WAXOR Studio is an independent mobile game studio in Ireland, making Dog Green and Last Bastion for Android.">
+<meta property="og:title" content="WAXOR Studio">
+<meta property="og:description" content="Independent mobile game development from Ireland.">
+<meta property="og:image" content="img/waxor.jpg">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="img/waxor.jpg">
 <style>
-  body { margin: 0; background: #070707; color: #e8e4d8; font: 16px/1.6 Georgia, "Times New Roman", serif; }
-  main { max-width: 720px; margin: 0 auto; padding: 36px 22px 60px; text-align: center; }
-  .logo { width: min(360px, 80vw); height: auto; }
-  h2 { font: 700 13px "Courier New", monospace; letter-spacing: .3em; color: #a89f88; margin: 36px 0 16px; }
-  .game + .game { margin-top: 16px; }
-  .game { display: flex; gap: 18px; align-items: center; text-align: left; background: #141310; border: 1px solid #2a2822; border-radius: 10px; padding: 18px; }
-  .game img { width: 96px; height: 96px; border-radius: 20px; flex: none; }
-  .game h3 { font: 700 22px "Courier New", monospace; letter-spacing: .08em; margin: 0 0 4px; }
-  .game p { margin: 0 0 8px; color: #cfc9b8; font-size: 15px; }
-  a { color: #e0705a; }
-  footer { margin-top: 40px; font: 12px "Courier New", monospace; color: #6b6450; letter-spacing: .08em; }
+  :root {
+    --bg: #050505; --panel: #0f0f10; --line: #232326;
+    --text: #ecebe8; --muted: #9a9894; --red: #ff2a2a; --red-dim: #b3141a;
+    --chrome: linear-gradient(180deg, #ffffff 0%, #c9ccd1 45%, #7d8187 55%, #e4e6e9 100%);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.65 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+  a { color: var(--red); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* nav */
+  nav { position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 22px; background: rgba(5,5,5,.85); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .brand { font-weight: 800; letter-spacing: .22em; color: var(--text); font-size: 15px; }
+  .brand b { color: var(--red); }
+  nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; }
+  nav ul a { color: var(--muted); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+  nav ul a:hover { color: var(--text); text-decoration: none; }
+
+  /* hero */
+  .hero { position: relative; text-align: center; padding: 56px 22px 70px; overflow: hidden; }
+  .hero::before { content: ""; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 45% at 50% 42%, rgba(255,30,30,.22), transparent 70%); pointer-events: none; }
+  .hero img { position: relative; width: min(420px, 82vw); height: auto; display: block; margin: 0 auto;
+    filter: drop-shadow(0 0 40px rgba(255,20,20,.25)); }
+  .hero p { position: relative; max-width: 560px; margin: 18px auto 28px; color: var(--muted); font-size: 18px; }
+  .btn { position: relative; display: inline-block; padding: 12px 26px; border: 1px solid var(--red); color: var(--text);
+    letter-spacing: .16em; font-size: 13px; text-transform: uppercase; border-radius: 3px;
+    box-shadow: 0 0 18px rgba(255,30,30,.35), inset 0 0 12px rgba(255,30,30,.15); transition: background .2s; }
+  .btn:hover { background: rgba(255,30,30,.15); text-decoration: none; }
+
+  /* sections */
+  section { max-width: 1040px; margin: 0 auto; padding: 60px 22px; }
+  .label { font-size: 12px; letter-spacing: .3em; color: var(--red); text-transform: uppercase; margin: 0 0 6px; }
+  h2 { margin: 0 0 34px; font-size: clamp(28px, 4vw, 38px); letter-spacing: .06em; text-transform: uppercase;
+    background: var(--chrome); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .rule { height: 1px; background: linear-gradient(90deg, transparent, var(--red-dim), transparent); border: 0; margin: 0; }
+
+  /* games */
+  .game { display: grid; grid-template-columns: 200px 1fr; gap: 32px; align-items: start;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 28px; margin-bottom: 26px;
+    transition: border-color .25s, box-shadow .25s; }
+  .game:hover { border-color: #3a1214; box-shadow: 0 0 30px rgba(255,30,30,.08); }
+  .game > img { width: 200px; height: 200px; border-radius: 34px; box-shadow: 0 10px 30px rgba(0,0,0,.6); }
+  .game h3 { margin: 0; font-size: 30px; letter-spacing: .1em; }
+  .genre { color: var(--muted); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; margin: 2px 0 14px; }
+  .game p { margin: 0 0 14px; color: #d3d1cc; }
+  .feats { list-style: none; padding: 0; margin: 0 0 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 22px; }
+  .feats li { position: relative; padding-left: 18px; font-size: 15px; color: #c8c6c1; }
+  .feats li::before { content: ""; position: absolute; left: 0; top: .62em; width: 8px; height: 2px; background: var(--red); }
+  .meta { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; font-size: 14px; }
+  .tag { padding: 4px 12px; border-radius: 20px; background: rgba(255,30,30,.12); border: 1px solid rgba(255,30,30,.4);
+    color: #ffb3b3; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+
+  /* about */
+  .about { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center; }
+  .about p { color: #d3d1cc; margin: 0 0 14px; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px; text-align: center; }
+  .stat b { display: block; font-size: 30px; color: var(--red); line-height: 1.1; }
+  .stat span { font-size: 12px; letter-spacing: .14em; color: var(--muted); text-transform: uppercase; }
+
+  footer { border-top: 1px solid var(--line); text-align: center; padding: 34px 22px 44px; color: var(--muted); font-size: 13px; }
+  footer .links { margin-bottom: 10px; display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+  footer .links a { color: var(--muted); }
+  footer .links a:hover { color: var(--text); }
+
+  @media (max-width: 720px) {
+    nav ul { gap: 14px; }
+    .game { grid-template-columns: 1fr; padding: 22px; text-align: left; }
+    .game > img { width: 120px; height: 120px; border-radius: 24px; }
+    .feats { grid-template-columns: 1fr; }
+    .about { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 420px) { nav ul li:last-child { display: none; } }
 </style>
 </head>
 <body>
-<main>
-  <img class="logo" src="img/waxor.jpg" alt="WAXOR Studio">
-  <h2>GAMES</h2>
-  <div class="game">
+
+<nav>
+  <a class="brand" href="#top">WAX<b>OR</b></a>
+  <ul>
+    <li><a href="#games">Games</a></li>
+    <li><a href="#studio">Studio</a></li>
+    <li><a href="#legal">Privacy</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="top">
+  <img src="img/waxor.jpg" alt="WAXOR Studio — Mobile Game Development">
+  <p>An independent mobile game studio in Ireland, making hard-hitting games for Android.</p>
+  <a class="btn" href="#games">See our games</a>
+</header>
+
+<hr class="rule">
+
+<section id="games">
+  <div class="label">Our games</div>
+  <h2>Games</h2>
+
+  <article class="game" id="dog-green">
     <img src="img/doggreen-icon.jpg" alt="Dog Green icon">
     <div>
       <h3>DOG GREEN</h3>
-      <p>A Second World War shooter for Android. Train on the Devon sands, land at Omaha Beach on 6 June 1944, and fight on through the hedgerows of Normandy with the 116th Infantry.</p>
-      <p>Coming to Google Play. &middot; <a href="dog-green/privacy.html">Privacy policy</a></p>
+      <div class="genre">Second World War shooter · Android</div>
+      <p>6 June 1944. The ramp drops at Omaha Beach and you're in the water with the 116th Infantry. Fight up the sand to the bluffs, then on through the hedgerows of Normandy in a gritty, realistic campaign where death is real and your squad depends on you.</p>
+      <ul class="feats">
+        <li>Five missions, Omaha Beach to Brest</li>
+        <li>Pick your class: rifleman, medic, machine gunner or officer</li>
+        <li>Fight beside your 12-man squad</li>
+        <li>Optional training range with achievements</li>
+        <li>Checkpoints and multiple save slots</li>
+        <li>Twin-stick controls built for phones</li>
+      </ul>
+      <div class="meta">
+        <span class="tag">Coming to Google Play</span>
+        <a href="dog-green/privacy.html">Privacy policy</a>
+      </div>
     </div>
-  </div>
-  <div class="game">
+  </article>
+
+  <article class="game" id="last-bastion">
     <img src="img/lastbastion-icon.png" alt="Last Bastion icon">
     <div>
       <h3>LAST BASTION</h3>
-      <p>Endless dark fantasy tower defence for Android. Cut down the horde, gather their gold and raise a fortress of walls, towers and troops around the last keep.</p>
-      <p>Coming to Google Play. &middot; <a href="last-bastion/privacy.html">Privacy policy</a></p>
+      <div class="genre">Dark fantasy tower defence · Android</div>
+      <p>The horde never stops coming. Cut them down, gather the gold they drop, and raise walls, towers, archers and troops around the last keep standing. When it falls, everything you carried is lost. Only the soul shards you've earned come with you into the next fight.</p>
+      <ul class="feats">
+        <li>Endless waves of dark fantasy enemies</li>
+        <li>Build your fortress as you fight</li>
+        <li>Soul shards unlock new hero abilities</li>
+        <li>Daily challenges for bonus rewards</li>
+        <li>Free to play, no adverts</li>
+        <li>Two optional one-off purchases</li>
+      </ul>
+      <div class="meta">
+        <span class="tag">Coming to Google Play</span>
+        <a href="last-bastion/privacy.html">Privacy policy</a>
+      </div>
+    </div>
+  </article>
+</section>
+
+<hr class="rule">
+
+<section id="studio">
+  <div class="label">About</div>
+  <h2>The studio</h2>
+  <div class="about">
+    <div>
+      <p>WAXOR Studio is an independent studio in Ireland, building the kind of games we like to play: atmospheric, challenging, and often with a bit of history behind them.</p>
+      <p>Every game is designed for phones from the start, with controls made for touchscreens and no data collection. More games are on the way.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>2</b><span>Games</span></div>
+      <div class="stat"><b>IE</b><span>Made in Ireland</span></div>
+      <div class="stat"><b>0</b><span>Data collected</span></div>
+      <div class="stat"><b>0</b><span>Adverts</span></div>
     </div>
   </div>
-  <footer>WAXOR STUDIO &middot; IRELAND</footer>
-</main>
+</section>
+
+<footer id="legal">
+  <div class="links">
+    <a href="dog-green/privacy.html">Dog Green privacy policy</a>
+    <a href="last-bastion/privacy.html">Last Bastion privacy policy</a>
+  </div>
+  © 2026 WAXOR Studio · Ireland
+</footer>
+
 </body>
 </html>
