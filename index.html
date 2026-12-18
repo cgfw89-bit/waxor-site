@@ -77,6 +77,10 @@
   .game:hover > img { transform: scale(1.03); }
   .game > img { transition: transform .25s; }
 
+  .devhead { margin: 0 0 22px; font-size: 22px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .game.dev { border-style: dashed; }
+  .tag.devtag { background: rgba(226,178,74,.12); border-color: rgba(226,178,74,.5); color: #f0d79c; }
+
   /* about */
   .about { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center; }
   .about p { color: #d3d1cc; margin: 0 0 14px; }
@@ -166,6 +170,28 @@
       </div>
     </div>
   </article>
+
+  <div class="label" style="margin-top:44px">Coming later</div>
+  <h3 class="devhead">Under development</h3>
+
+  <article class="game dev" id="pitch-and-pillage">
+    <img src="img/pitchandpillage-icon.jpg" alt="Pitch &amp; Pillage icon">
+    <div>
+      <h3><a class="stretch" href="pitch-and-pillage/">PITCH &amp; PILLAGE</a></h3>
+      <div class="genre">Football brawler · Android</div>
+      <p>Football with no referee. Vikings, Romans, Templars, Spartans, Samurai and Pirates pull on retro kits and armour, then score goals and flatten each other with bats, maces, shields and headbutts. Knock out the keeper and the goal is wide open.</p>
+      <ul class="feats">
+        <li>5-a-side matches built for phones</li>
+        <li>Weapons, armour and dirty tricks</li>
+        <li>Fully customisable teams and kits</li>
+        <li>Never pay to win: earn everything by playing</li>
+      </ul>
+      <div class="meta">
+        <span class="tag devtag">Under development</span>
+        <span class="more">See concept art &rarr;</span>
+      </div>
+    </div>
+  </article>
 </section>
 
 <hr class="rule">
@@ -191,6 +217,7 @@
   <div class="links">
     <a href="dog-green/">Dog Green</a>
     <a href="last-bastion/">Last Bastion</a>
+    <a href="pitch-and-pillage/">Pitch &amp; Pillage</a>
     <a href="dog-green/privacy.html">Dog Green privacy policy</a>
     <a href="last-bastion/privacy.html">Last Bastion privacy policy</a>
   </div>
