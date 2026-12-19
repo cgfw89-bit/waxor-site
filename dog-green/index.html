@@ -7,10 +7,21 @@
 <meta name="description" content="Dog Green: a gritty Second World War shooter for Android. Omaha Beach to Brest with the 116th Infantry. Coming to Google Play Q1 2027.">
 <meta property="og:title" content="Dog Green — Coming Q1 2027">
 <meta property="og:description" content="Omaha Beach, 6 June 1944. A gritty WW2 shooter for Android from WAXOR Studio.">
-<meta property="og:image" content="../img/dog-green/landing-craft.jpg">
+<meta property="og:image" content="../img/dog-green/keyart-assault.jpg">
 <link rel="icon" href="../img/doggreen-icon.jpg">
 <link rel="stylesheet" href="../css/game.css">
-<style>:root { --accent:#d9573c; }</style>
+<style>:root { --accent:#d9573c; }
+  .hero { min-height:0; display:block; }
+  .hero > img.bg { position:relative; display:block; height:auto; aspect-ratio:16/9; }
+  .hero::after { background:linear-gradient(180deg,transparent 0%,transparent 55%,rgba(5,5,5,.75) 80%,var(--bg) 100%); }
+  .hero .inner { margin-top:-120px; padding-bottom:30px; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  .gallery figure.art img { aspect-ratio:16/9; }
+  .cta.art { padding:0; overflow:hidden; border-color:#3a2416; background:#0a0807; }
+  .cta.art img { display:block; width:100%; height:auto; aspect-ratio:16/9; }
+  .cta-text { padding:26px 22px 34px; background:radial-gradient(ellipse at center top,rgba(217,87,60,.18),transparent 70%); }
+  @media (max-width:640px) { .hero .inner { margin-top:-40px; } }
+</style>
 </head>
 <body>
 
@@ -20,11 +31,11 @@
 </nav>
 
 <header class="hero">
-  <img class="bg" src="../img/dog-green/landing-craft.jpg" alt="">
+  <img class="bg" src="../img/dog-green/keyart-assault.jpg" alt="Dog Green key art: American soldiers storming Omaha Beach under fire">
   <div class="inner">
     <img class="icon" src="../img/doggreen-icon.jpg" alt="Dog Green icon">
     <div>
-      <h1>DOG GREEN</h1>
+      <h1 class="sr">Dog Green</h1>
       <div class="genre">Second World War first-person shooter · Android</div>
       <div class="badges">
         <span class="badge release">Release: Q1 2027</span>
@@ -50,6 +61,9 @@
   <div class="label">Screenshots</div>
   <h2>In the field</h2>
   <div class="gallery">
+    <figure class="art" data-full="../img/dog-green/keyart-assault.jpg"><img src="../img/dog-green/keyart-assault-thumb.jpg" alt="Soldiers storming Omaha Beach beneath the Dog Green title" loading="lazy"><figcaption>Key art: the assault</figcaption></figure>
+    <figure class="art" data-full="../img/dog-green/keyart-badge.jpg"><img src="../img/dog-green/keyart-badge-thumb.jpg" alt="The Dog Green badge over Omaha Beach at dawn" loading="lazy"><figcaption>Key art: Omaha at dawn</figcaption></figure>
+    <figure class="art" data-full="../img/dog-green/keyart-title.jpg"><img src="../img/dog-green/keyart-title-thumb.jpg" alt="Dog Green title over beach obstacles: Omaha Beach, 6 June 1944" loading="lazy"><figcaption>Key art: Omaha Beach, 6 June 1944</figcaption></figure>
     <figure data-full="../img/dog-green/landing-craft.jpg"><img src="../img/dog-green/landing-craft-thumb.jpg" alt="Inside the landing craft approaching Omaha Beach" loading="lazy"><figcaption>Ramp going down: the run in to Omaha Beach</figcaption></figure>
     <figure data-full="../img/dog-green/hedgerow.jpg"><img src="../img/dog-green/hedgerow-thumb.jpg" alt="Crossing a field in the Normandy bocage" loading="lazy"><figcaption>Mission II: into the hedgerows</figcaption></figure>
     <figure data-full="../img/dog-green/st-lo.jpg"><img src="../img/dog-green/st-lo-thumb.jpg" alt="Rubble-filled street in St-Lô" loading="lazy"><figcaption>Mission IV: the Bayeux road into St-Lô</figcaption></figure>
@@ -112,9 +126,12 @@
     <div class="fact"><b>No ads</b><span>No tracking</span></div>
   </div>
 
-  <div class="cta">
-    <div class="label">Coming to Google Play</div>
-    <div class="big">Q1 2027</div>
+  <div class="cta art">
+    <img src="../img/dog-green/keyart-title.jpg" alt="Dog Green: Omaha Beach, 6 June 1944" loading="lazy">
+    <div class="cta-text">
+      <div class="label">Coming to Google Play</div>
+      <div class="big">Q1 2027</div>
+    </div>
   </div>
 </section>
 
