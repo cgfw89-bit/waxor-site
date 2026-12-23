@@ -17,6 +17,9 @@
   .gallery.portraits { grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); }
   .gallery.portraits img { aspect-ratio:3/4; object-position:top; }
   .gallery.wide img { aspect-ratio:16/9; }
+  .wip { position:relative; border-radius:12px; overflow:hidden; border:1px solid var(--line); background:#000; max-width:900px; }
+  .wip video { display:block; width:100%; height:auto; aspect-ratio:16/10; background:#000; }
+  .wip-cap { color:var(--muted); font-size:14px; margin-top:10px; }
   .notice { border:1px dashed var(--accent); border-radius:10px; padding:14px 18px; color:#e6dcc4; font-size:15px; max-width:820px; margin:0 0 16px; }
 </style>
 </head>
@@ -51,7 +54,20 @@
   <p class="lead">Score goals. Flatten the opposition. Nobody is going to stop you.</p>
   <p>Pitch &amp; Pillage is a top-down football game where history's toughest warriors pull on retro kits, strap on their armour and take to the pitch. Vikings, Romans, Templars, Spartans, Samurai and Pirates play to win by any means: shoulder charges, headbutts, grabs, throws, and a swing of a bat, mace or shield whenever the ball carrier gets close.</p>
   <p>Knock out the keeper and the goal is wide open. Beat a player badly enough and they're out for the match, leaving their side a man short. Every faction has its own signature weapon, its own home ground and its own special move.</p>
-  <div class="notice">Pitch &amp; Pillage is in early development. Everything on this page is concept art and may change before release.</div>
+  <div class="notice">Pitch &amp; Pillage is in early development. Everything on this page is concept art or early work in progress, and may change before release.</div>
+</section>
+
+<section id="in-development">
+  <div class="label">Under development</div>
+  <h2>Keepers in action</h2>
+  <p>A first look at the goalkeeper animations being built for the game: high and low dives, left and right, for the Vikings, Romans, Spartans and Pirates.</p>
+  <div class="wip">
+    <video autoplay muted loop playsinline controls preload="metadata" poster="../video/pitch-and-pillage-keeper-dives-poster.jpg">
+      <source src="../video/pitch-and-pillage-keeper-dives.mp4" type="video/mp4">
+      Your browser can't play this video. <a href="../video/pitch-and-pillage-keeper-dives.mp4">Download the clip</a>.
+    </video>
+  </div>
+  <div class="wip-cap">Work in progress. Animations, kits and models will change before release.</div>
 </section>
 
 <section>
